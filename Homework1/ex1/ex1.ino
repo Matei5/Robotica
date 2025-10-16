@@ -7,6 +7,8 @@ const int redValueReadingPin = A2;
 const int greenValueReadingPin = A1;
 const int blueValueReadingPin = A0;
 
+const int analogInOutRatio = 4;
+
 unsigned long prevTime;
 unsigned long currTime;
 
@@ -28,9 +30,9 @@ void loop() {
 
   if(currTime - prevTime >= 1000){
 
-    redValue = analogRead(redValueReadingPin);
-    greenValue = analogRead(greenValueReadingPin);
-    blueValue = analogRead(blueValueReadingPin);
+    redValue = analogRead(redValueReadingPin)/analogInOutRatio;
+    greenValue = analogRead(greenValueReadingPin)/analogInOutRatio;
+    blueValue = analogRead(blueValueReadingPin)/analogInOutRatio;
 
     Serial.println(currTime);
     Serial.print("Red: ");
