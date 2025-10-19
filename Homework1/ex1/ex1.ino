@@ -1,4 +1,12 @@
 
+/*
+  The following program reads analog inputs from 3 pins that
+  represent the red, green and blue values of a RGB LED. The
+  brightness is set using PWM output pins. The values update 
+  every second, and the current readings are printed to the
+  serial monitor.
+*/
+
 const int redPin = 9;
 const int greenPin = 10;
 const int bluePin = 11;
