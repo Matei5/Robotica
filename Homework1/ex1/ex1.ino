@@ -42,6 +42,10 @@ void loop() {
     greenValue = analogRead(greenValueReadingPin)/analogInOutRatio;
     blueValue = analogRead(blueValueReadingPin)/analogInOutRatio;
 
+    // redValue = map(analogRead(redValueReadingPin), 0, 1023, 0, 255);
+    // greenValue = map(analogRead(greenValueReadingPin), 0, 1023, 0, 255);
+    // blueValue = map(analogRead(blueValueReadingPin), 0, 1023, 0, 255);
+
     Serial.println(currTime);
     Serial.print("Red: ");
     Serial.print(redValue);
