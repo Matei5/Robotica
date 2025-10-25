@@ -15,10 +15,10 @@ const int redValueReadingPin = A2;
 const int greenValueReadingPin = A1;
 const int blueValueReadingPin = A0;
 
+const int minInOutValue = 0;
+const int maxInValue = 1023;
+const int maxOutValue = 255;
 const int analogInOutRatio = 4;
-
-unsigned long prevTime;
-unsigned long currTime;
 
 int redValue;
 int greenValue;
@@ -34,31 +34,20 @@ void setup() {
 
 void loop() {
 
-  currTime = millis();
+  redValue = map(analogRead(redValueReadingPin), minInOutValue, maxInValue, minInOutValue, maxOutValue);
+  greenValue = map(analogRead(greenValueReadingPin), minInOutValue, maxInValue, minInOutValue, maxOutValue);
+  blueValue = map(analogRead(blueValueReadingPin), minInOutValue, maxInValue, minInOutValue, maxOutValue);
 
-  if(currTime - prevTime >= 1000){
+  Serial.print("Red: ");
+  Serial.print(redValue);
+  Serial.print("; Green: ");
+  Serial.print(greenValue);
+  Serial.print("; Blue: ");
+  Serial.print(blueValue);
+  Serial.println(";\n");
 
-    redValue = analogRead(redValueReadingPin)/analogInOutRatio;
-    greenValue = analogRead(greenValueReadingPin)/analogInOutRatio;
-    blueValue = analogRead(blueValueReadingPin)/analogInOutRatio;
-
-    // redValue = map(analogRead(redValueReadingPin), 0, 1023, 0, 255);
-    // greenValue = map(analogRead(greenValueReadingPin), 0, 1023, 0, 255);
-    // blueValue = map(analogRead(blueValueReadingPin), 0, 1023, 0, 255);
-
-    Serial.println(currTime);
-    Serial.print("Red: ");
-    Serial.print(redValue);
-    Serial.print("; Green: ");
-    Serial.print(greenValue);
-    Serial.print("; Blue: ");
-    Serial.print(blueValue);
-    Serial.println(";\n");
-
-    analogWrite(redPin, redValue);
-    analogWrite(greenPin, greenValue);
-    analogWrite(bluePin, blueValue);
-
-    prevTime = currTime;
-  }
+  analogWrite(redPin, redValue);
+  analogWrite(greenPin, greenValue);
+  analogWrite(bluePin, blueValue);
+  
 }
