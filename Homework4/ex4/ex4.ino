@@ -52,7 +52,7 @@ int segmentEncodings[][registerSize] = {
   {1,0,0,0,1,1,1,0}, // F
   {1,1,0,0,1,1,1,0}, // P
   {0,0,0,1,1,1,0,0}, // L
-  {0,1,1,1,0,1,1,0}, // y (4-based Y)
+  {0,1,1,1,0,1,1,0}, // y 
   {0,0,0,0,0,0,0,1}  // .
 };
 const int totalEncodings = sizeof(segmentEncodings) / registerSize;
@@ -80,7 +80,7 @@ void setup() {
     pinMode(displayPins[i], OUTPUT);
     digitalWrite(displayPins[i], LOW);
   }
-  randomSeed(analogRead(A3)); // floating analog pin adds randomness
+  randomSeed(analogRead(A3)); // floating analog pin for randomness
 }
 
 void playTone(unsigned int frequencyHz, unsigned int durationMs) {
@@ -134,7 +134,7 @@ bool isRight() { return joystickXValue >= joystickXMaxThreshold; }
 
 void generateSequence() {
   for (int i = 0; i < sequenceLength; i++)
-    sequenceIndices[i] = random(0, 10); // digits only for simplicity
+    sequenceIndices[i] = random(0, 10);
 }
 
 void showPlayMessage() {
@@ -180,7 +180,6 @@ void handleShowSequence() {
 }
 
 void handleInput() {
-  // placeholder for player input logic
   if (joystickButtonState == 1) {
     playTone(clickFrequencyHz, clickDurationMs);
     currentState = stateMenu;
